@@ -15,6 +15,13 @@ export class DateService {
     return `0${this.dateRange.start} ${this.lastMonthAndYear()} - ${this.dateRange.end} ${this.lastMonthAndYear()}`;
   });
 
+  /** '2026-10' → 'October 2026'. */
+  public formatBillingPeriod(billingPeriod: string): string {
+    return Temporal.PlainYearMonth.from(billingPeriod)
+      .toPlainDate({ day: 1 })
+      .toLocaleString('default', { year: 'numeric', month: 'long' });
+  }
+
   public prevMonthIsPaid(record: HistoryRecord): boolean {
     const { billingPeriod, status } = record;
     const paymentFor = Temporal.PlainYearMonth.from(billingPeriod);

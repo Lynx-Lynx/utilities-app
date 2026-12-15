@@ -26,6 +26,16 @@ describe('TooltipComponent', () => {
     expect(el?.textContent?.trim()).toBe('Sign Out');
   });
 
+  it('renders each newline-separated part of the text on its own line', () => {
+    component.text.set('Consumption: 10 m³\nPaid: ₴50.00');
+    fixture.detectChanges();
+    const lines = (fixture.nativeElement as HTMLElement).querySelectorAll('.custom-tooltip > div');
+    expect(Array.from(lines).map((l) => l.textContent)).toEqual([
+      'Consumption: 10 m³',
+      'Paid: ₴50.00',
+    ]);
+  });
+
   it('adds custom-tooltip--fading class when fading signal is true', () => {
     component.fading.set(true);
     fixture.detectChanges();

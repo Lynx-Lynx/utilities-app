@@ -51,6 +51,14 @@ describe('Header', () => {
     expect(navigateSpy).toHaveBeenCalledWith(['/history']);
   });
 
+  it('keeps the History tab selected on an entry page (/history/:id)', async () => {
+    router.resetConfig([{ path: 'history/:id', children: [] }]);
+    await router.navigateByUrl('/history/abc123');
+    fixture.detectChanges();
+    const selected = (fixture.nativeElement as HTMLElement).querySelector('.tab--selected');
+    expect(selected?.textContent?.trim()).toBe('History');
+  });
+
   it('clicking logout calls authService.logOut() and navigates to /login', async () => {
     const navigateSpy = vi.spyOn(router, 'navigate');
     const logoutBtn = (fixture.nativeElement as HTMLElement).querySelector<HTMLButtonElement>('.header__logout');

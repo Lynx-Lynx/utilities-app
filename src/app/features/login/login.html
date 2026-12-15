@@ -1,13 +1,13 @@
 <div class="login">
-  <div class="login__description-wrapper">
-    <span class="material-symbols-outlined login__icon">person</span>
-    <span class="login__description">
-      Likely you are not allowed to view this app, but there is no harm in trying...
-    </span>
-
+  <div class="login__card">
+    <img class="login__mark" src="assets/svg/scroll.svg" alt="" />
+    <h1 class="login__title">Utilities</h1>
+    <p class="login__description">
+      Likely you are not allowed to view this app, but there is no harm in trying…
+    </p>
+    <button class="button-metallic login__button" (click)="loginWithGoogle()">
+      <img class="google-logo" src="assets/svg/google.svg" alt="" />
+      Sign in with Google
+    </button>
   </div>
-  <button class="button-metallic login__button" (click)="loginWithGoogle()">
-    <img class="google-logo" src="assets/svg/google.svg" alt="Google">
-    Sign in with Google
-  </button>
 </div>

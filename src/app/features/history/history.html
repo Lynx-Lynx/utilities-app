@@ -1,4 +1,4 @@
-<div class="tab-wrapper">
+<div class="tab-wrapper history">
   <p-table
     class="custom-prime-table"
     groupRowsBy="year"
@@ -6,7 +6,7 @@
     [sortField]="'year'"
     [sortOrder]="-1"
     [scrollable]="true"
-    [scrollHeight]="'calc(100vh - 13.5rem)'"
+    scrollHeight="flex"
     [columns]="config()"
     [paginator]="true"
     paginatorStyleClass="custom-prime-paginator"
@@ -21,36 +21,65 @@
     <ng-template #header let-columns>
       <tr>
         @for (col of columns; track col) {
-          <th> {{ col.header }} </th>
+          @if (col.format === 'action') {
+            <th class="cell--action"><span class="visually-hidden">Actions</span></th>
+          } @else {
+            <th>{{ col.header }}</th>
+          }
         }
       </tr>
     </ng-template>
-  
+
     <ng-template #groupheader let-rowData>
       <tr class="group-header" pRowGroupHeader>
-        <td [attr.colspan]="config().length">
-          <span class="font-bold">{{ rowData.year }}</span>
-        </td>
+        <td [attr.colspan]="config().length">{{ rowData.year }}</td>
       </tr>
     </ng-template>
-  
+
     <ng-template #body let-rowData let-columns="columns">
       <tr>
         @for (col of columns; track col) {
-        <td class="cell">
-          @switch (col.format) {
-            @case ('currency')
-            @case ('string') {
-              <span>{{ rowData[col.prop] }}</span>
+          <td class="cell" [class.cell--action]="col.format === 'action'">
+            @switch (col.format) {
+              @case ('string') {
+                <span>{{ rowData[col.prop] }}</span>
+              }
+              @case ('currency') {
+                @if (rowData[col.prop]) {
+                  <span [class.cell--total]="col.prop === 'total'">
+                    {{ rowData[col.prop] | number: '1.2-2' }}
+                  </span>
+                } @else {
+                  <span class="cell--empty">—</span>
+                }
+              }
+              @case ('nested') {
+                <div class="cell--metric">
+                  <span>
+                    {{ rowData[col.prop]?.registered | number: '1.0-3' }}
+                    <span class="cell__unit">{{ col.metric }}</span>
+                  </span>
+                  <span
+                    class="cell__info material-symbols-outlined"
+                    role="img"
+                    [attr.aria-label]="metricTooltip(rowData[col.prop], col.metric)"
+                    [tooltip]="metricTooltip(rowData[col.prop], col.metric)"
+                    >info</span
+                  >
+                </div>
+              }
+              @case ('action') {
+                <a
+                  class="cell__action"
+                  [routerLink]="['/history', rowData.id]"
+                  [tooltip]="'Edit'"
+                  [attr.aria-label]="'Edit ' + rowData.month + ' ' + rowData.year"
+                >
+                  <span class="material-symbols-outlined">edit</span>
+                </a>
+              }
             }
-            @case ('nested') {
-              <div class="cell--nested">
-                <span>{{ rowData[col.prop].registered }} {{ col.metric }}</span>
-                <span>{{ rowData[col.prop].paid }} ₴</span>
-              </div>
-            }
-          }
-        </td>
+          </td>
         }
       </tr>
     </ng-template>

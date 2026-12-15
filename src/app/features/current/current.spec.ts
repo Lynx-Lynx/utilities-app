@@ -51,6 +51,7 @@ describe('Current', () => {
           provide: DateService,
           useValue: {
             billingPeriodHeader: signal('01 May 2025 - 31 May 2025'),
+            lastMonthAndYear: signal('May 2025'),
             prevMonthIsPaid,
           },
         },

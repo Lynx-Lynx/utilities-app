@@ -1,0 +1,127 @@
+@use '../../../styles/variables.scss' as *;
+
+.tab-wrapper {
+  max-width: 54rem;
+  margin: 0 auto;
+}
+
+.entry__back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-bottom: 1.5rem;
+  color: $text-muted;
+  font-family: $font-display;
+  font-size: 1.1rem;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  transition: color 0.15s $ease;
+
+  .material-symbols-outlined {
+    font-size: 1.2rem;
+  }
+
+  &:hover {
+    color: $text;
+  }
+}
+
+.entry__status {
+  color: $text-muted;
+  text-align: center;
+  font-style: italic;
+}
+
+.entry__panel {
+  margin-bottom: 1.5rem;
+  padding: 1.5rem 1.75rem 1.75rem;
+  border: 1px solid #3a3a3e;
+  border-radius: $radius-lg;
+  background-image: $metal;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 18px 40px -20px rgba(0, 0, 0, 0.9);
+
+  @media (max-width: $bp-mobile) {
+    padding: 1.25rem;
+  }
+}
+
+.entry__title {
+  font-family: $font-display;
+  font-weight: 400;
+  font-size: 1.4rem;
+  letter-spacing: 0.04em;
+  margin-bottom: 1.25rem;
+}
+
+.entry__note {
+  margin: -0.85rem 0 1.25rem;
+  color: $text-muted;
+  font-style: italic;
+}
+
+.entry__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem 1.25rem;
+
+  &--tariffs {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  @media (max-width: 52rem) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @media (max-width: $bp-mobile) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.entry__field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.entry__hint {
+  margin-left: 0.2rem;
+  color: $text-muted;
+  font-family: $font-body;
+  font-style: italic;
+  font-size: 0.95rem;
+  letter-spacing: 0;
+}
+
+.entry__errors {
+  margin-bottom: 1.5rem;
+  padding: 0.9rem 1.25rem;
+  border: 1px solid #6b2b2b;
+  border-radius: $radius-md;
+  background-color: rgba(120, 30, 30, 0.18);
+  color: #f2b8b8;
+
+  li + li {
+    margin-top: 0.35rem;
+  }
+}
+
+.entry__actions {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+
+  button {
+    min-width: 11rem;
+  }
+
+  .material-symbols-outlined {
+    font-size: 1.2rem;
+  }
+
+  @media (max-width: $bp-mobile) {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+}
