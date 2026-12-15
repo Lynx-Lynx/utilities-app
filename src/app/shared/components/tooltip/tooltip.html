@@ -1,3 +1,5 @@
 <div class="custom-tooltip" [class.custom-tooltip--fading]="fading()">
-  {{ text() }}
+  @for (line of lines(); track $index) {
+    <div>{{ line }}</div>
+  }
 </div>

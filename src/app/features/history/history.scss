@@ -1,0 +1,17 @@
+@use '../../../styles/variables.scss' as *;
+
+// Fill the viewport below the sticky header so the table card always reaches the bottom of the page.
+.history {
+  display: flex;
+  flex-direction: column;
+  height: calc(100dvh - #{$header-height});
+
+  @media (max-width: $bp-mobile) {
+    height: calc(100dvh - #{$header-height-mobile});
+  }
+}
+
+.custom-prime-table {
+  flex: 1 1 auto;
+  min-height: 0;
+}

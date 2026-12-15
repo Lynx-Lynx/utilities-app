@@ -6,6 +6,9 @@ import { NavigationEnd, Router } from '@angular/router';
 import { filter, map } from 'rxjs';
 import { TooltipDirective } from '../../shared/directives/tooltip.directive';
 
+/** First path segment, so `/history/<id>` still highlights the History tab. */
+const topSection = (url: string): string => url.split(/[/?#]/)[1] ?? '';
+
 @Component({
   selector: 'app-header',
   standalone: true,
@@ -22,9 +25,9 @@ export class Header {
   public readonly currentTab = toSignal(
     this.router.events.pipe(
       filter((e) => e instanceof NavigationEnd),
-      map((e) => (e as NavigationEnd).urlAfterRedirects.substring(1)),
+      map((e) => topSection((e as NavigationEnd).urlAfterRedirects)),
     ),
-    { initialValue: this.router.url },
+    { initialValue: topSection(this.router.url) },
   );
 
   public switchTab(tab: string): void {

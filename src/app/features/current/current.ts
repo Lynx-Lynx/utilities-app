@@ -2,6 +2,7 @@ import { UtilitiesService } from './../../shared/services/utilities.service';
 import { Component, computed, DestroyRef, inject, signal } from '@angular/core';
 import { InputNumberModule } from 'primeng/inputnumber';
 import { FormsModule } from '@angular/forms';
+import { DecimalPipe } from '@angular/common';
 import { form } from '@angular/forms/signals';
 import { DateService } from '../../shared/services/date.service';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
@@ -15,7 +16,7 @@ interface UtilityMetrics {
 @Component({
   selector: 'app-current',
   standalone: true,
-  imports: [InputNumberModule, FormsModule],
+  imports: [InputNumberModule, FormsModule, DecimalPipe],
   templateUrl: './current.html',
   styleUrl: './current.scss',
 })

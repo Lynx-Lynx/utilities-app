@@ -1,0 +1,185 @@
+<div class="tab-wrapper">
+  <a class="entry__back" routerLink="/history">
+    <span class="material-symbols-outlined">arrow_back</span>
+    History
+  </a>
+
+  @if (record.isLoading()) {
+    <p class="entry__status">Loading…</p>
+  } @else if (record.error()) {
+    <header class="page-heading">
+      <h1 class="page-heading__title">Entry not found</h1>
+      <p class="page-heading__subtitle">It may have been removed, or the link is wrong.</p>
+    </header>
+  } @else if (record.hasValue()) {
+    <header class="page-heading">
+      <h1 class="page-heading__title">Edit entry</h1>
+      <p class="page-heading__subtitle">{{ period() }}</p>
+    </header>
+
+    <section class="entry__panel" aria-labelledby="readings-title">
+      <h2 class="entry__title" id="readings-title">Readings</h2>
+      <p class="entry__note">
+        Changing a meter reading also recalculates the following month's consumption.
+      </p>
+      <div class="entry__grid">
+        <div class="entry__field">
+          <label class="custom-prime-label" for="_water">
+            Water <span class="entry__hint">m³</span>
+          </label>
+          <p-inputnumber
+            class="custom-prime-input"
+            fluid
+            inputId="_water"
+            mode="decimal"
+            placeholder="0.000"
+            [min]="0"
+            [minFractionDigits]="2"
+            [maxFractionDigits]="3"
+            [ngModel]="entryForm.water().value()"
+            (ngModelChange)="entryForm.water().value.set($event)"
+          />
+        </div>
+
+        <div class="entry__field">
+          <label class="custom-prime-label" for="_electricity">
+            Electricity <span class="entry__hint">kWh</span>
+          </label>
+          <p-inputnumber
+            class="custom-prime-input"
+            fluid
+            inputId="_electricity"
+            mode="decimal"
+            placeholder="0.00"
+            [min]="0"
+            [minFractionDigits]="2"
+            [maxFractionDigits]="2"
+            [ngModel]="entryForm.electricity().value()"
+            (ngModelChange)="entryForm.electricity().value.set($event)"
+          />
+        </div>
+
+        <div class="entry__field">
+          <label class="custom-prime-label" for="_heating">
+            Heating <span class="entry__hint">₴ paid</span>
+          </label>
+          <p-inputnumber
+            class="custom-prime-input"
+            fluid
+            inputId="_heating"
+            mode="currency"
+            placeholder="0.00"
+            currency="UAH"
+            currencyDisplay="narrowSymbol"
+            [min]="0"
+            [minFractionDigits]="2"
+            [maxFractionDigits]="2"
+            [ngModel]="entryForm.heating().value()"
+            (ngModelChange)="entryForm.heating().value.set($event)"
+          />
+        </div>
+      </div>
+    </section>
+
+    <section class="entry__panel" aria-labelledby="tariffs-title">
+      <h2 class="entry__title" id="tariffs-title">Tariffs</h2>
+      <div class="entry__grid entry__grid--tariffs">
+        <div class="entry__field">
+          <label class="custom-prime-label" for="_tariff-water">
+            Water <span class="entry__hint">per m³</span>
+          </label>
+          <p-inputnumber
+            class="custom-prime-input"
+            fluid
+            inputId="_tariff-water"
+            mode="currency"
+            placeholder="0.00"
+            currency="UAH"
+            currencyDisplay="narrowSymbol"
+            [min]="0"
+            [minFractionDigits]="2"
+            [maxFractionDigits]="2"
+            [ngModel]="entryForm.tariffs.water().value()"
+            (ngModelChange)="entryForm.tariffs.water().value.set($event)"
+          />
+        </div>
+
+        <div class="entry__field">
+          <label class="custom-prime-label" for="_tariff-electricity">
+            Electricity <span class="entry__hint">per kWh</span>
+          </label>
+          <p-inputnumber
+            class="custom-prime-input"
+            fluid
+            inputId="_tariff-electricity"
+            mode="currency"
+            placeholder="0.00"
+            currency="UAH"
+            currencyDisplay="narrowSymbol"
+            [min]="0"
+            [minFractionDigits]="2"
+            [maxFractionDigits]="2"
+            [ngModel]="entryForm.tariffs.electricity().value()"
+            (ngModelChange)="entryForm.tariffs.electricity().value.set($event)"
+          />
+        </div>
+
+        <div class="entry__field">
+          <label class="custom-prime-label" for="_tariff-security">
+            Security <span class="entry__hint">monthly</span>
+          </label>
+          <p-inputnumber
+            class="custom-prime-input"
+            fluid
+            inputId="_tariff-security"
+            mode="currency"
+            placeholder="0.00"
+            currency="UAH"
+            currencyDisplay="narrowSymbol"
+            [min]="0"
+            [minFractionDigits]="2"
+            [maxFractionDigits]="2"
+            [ngModel]="entryForm.tariffs.security().value()"
+            (ngModelChange)="entryForm.tariffs.security().value.set($event)"
+          />
+        </div>
+
+        <div class="entry__field">
+          <label class="custom-prime-label" for="_tariff-service">
+            Service <span class="entry__hint">monthly</span>
+          </label>
+          <p-inputnumber
+            class="custom-prime-input"
+            fluid
+            inputId="_tariff-service"
+            mode="currency"
+            placeholder="0.00"
+            currency="UAH"
+            currencyDisplay="narrowSymbol"
+            [min]="0"
+            [minFractionDigits]="2"
+            [maxFractionDigits]="2"
+            [ngModel]="entryForm.tariffs.service().value()"
+            (ngModelChange)="entryForm.tariffs.service().value.set($event)"
+          />
+        </div>
+      </div>
+    </section>
+
+    @if (errors().length) {
+      <ul class="entry__errors" role="alert">
+        @for (error of errors(); track error) {
+          <li>{{ error }}</li>
+        }
+      </ul>
+    }
+
+    <div class="entry__actions">
+      <button class="button-bordered" routerLink="/history">Cancel</button>
+      <button class="button-metallic" [disabled]="!canSave()" (click)="save()">
+        <span class="material-symbols-outlined">save</span>
+        {{ saving() ? 'Saving…' : 'Save' }}
+      </button>
+    </div>
+  }
+</div>

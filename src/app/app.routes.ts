@@ -5,6 +5,7 @@ import { Settings } from './features/settings/settings';
 import { authGuard } from './core/guards/auth-guard';
 import { Login } from './features/login/login';
 import { Layout } from './core/layout/layout';
+import { EditEntry } from './features/edit-entry/edit-entry';
 
 export const routes: Routes = [
   {
@@ -28,6 +29,10 @@ export const routes: Routes = [
       {
         path: 'history',
         component: History,
+      },
+      {
+        path: 'history/:id',
+        component: EditEntry,
       },
       {
         path: 'settings',

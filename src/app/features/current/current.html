@@ -1,19 +1,32 @@
 <div class="tab-wrapper">
   @if (alreadyPaid()) {
-    <h1 class="current__header" style="margin-bottom: 2rem;">
-      You have already paid ₴{{utilitiesService.latestRecord()?.totalPaid}} for previous month.
-    </h1>
-    <div class="current__img">
-      <img src="../../../assets/svg/dicaprio.png" alt="celebrate" />
+    <header class="page-heading">
+      <span class="current__badge">
+        <span class="material-symbols-outlined">check_circle</span>
+        Paid · {{ dateService.lastMonthAndYear() }}
+      </span>
+      <span class="page-heading__amount">
+        ₴{{ utilitiesService.latestRecord()?.totalPaid | number: '1.2-2' }}
+      </span>
+      <h1 class="page-heading__subtitle">You have already paid for the previous month.</h1>
+    </header>
+    <div class="meme meme--lg">
+      <img src="assets/svg/dicaprio.png" alt="Leonardo DiCaprio raising a glass" />
     </div>
   } @else {
-    <h1 class="current__header">Register metricts for {{dateService.billingPeriodHeader()}}</h1>
+    <header class="page-heading">
+      <h1 class="page-heading__title">Register metrics</h1>
+      <p class="page-heading__subtitle">{{ dateService.billingPeriodHeader() }}</p>
+    </header>
+
     <div class="current__container">
       <div class="card">
-        <span class="material-symbols-outlined icon--customized grid-cell">water_drops</span>
-        <label class="custom-prime-label grid-cell" for="_water">Water (m³)</label>
+        <span class="card__icon material-symbols-outlined">water_drops</span>
+        <label class="custom-prime-label" for="_water">
+          Water <span class="card__unit">m³</span>
+        </label>
         <p-inputnumber
-          class="custom-prime-input grid-cell"
+          class="custom-prime-input"
           fluid
           inputId="_water"
           mode="decimal"
@@ -25,12 +38,14 @@
           (ngModelChange)="metricsForm.water().value.set($event)"
         />
       </div>
-    
+
       <div class="card">
-        <span class="material-symbols-outlined icon--customized grid-cell">bolt</span>
-        <label class="custom-prime-label grid-cell" for="_electricity">Electricity (kWh)</label>
+        <span class="card__icon material-symbols-outlined">bolt</span>
+        <label class="custom-prime-label" for="_electricity">
+          Electricity <span class="card__unit">kWh</span>
+        </label>
         <p-inputnumber
-          class="custom-prime-input grid-cell"
+          class="custom-prime-input"
           fluid
           inputId="_electricity"
           mode="decimal"
@@ -42,12 +57,14 @@
           (ngModelChange)="metricsForm.electricity().value.set($event)"
         />
       </div>
-    
+
       <div class="card">
-        <span class="material-symbols-outlined icon--customized grid-cell">heat</span>
-        <label class="custom-prime-label grid-cell" for="_heating">Heating (₴)</label>
+        <span class="card__icon material-symbols-outlined">heat</span>
+        <label class="custom-prime-label" for="_heating">
+          Heating <span class="card__unit">₴</span>
+        </label>
         <p-inputnumber
-          class="custom-prime-input grid-cell"
+          class="custom-prime-input"
           fluid
           inputId="_heating"
           mode="decimal"
@@ -60,11 +77,14 @@
         />
       </div>
     </div>
-    <button class="button-bordered current__submit" (click)="submit()">
+
+    <button class="button-metallic current__submit" (click)="submit()">
+      <span class="material-symbols-outlined">send</span>
       Submit
     </button>
-    <div class="current__img">
-      <img src="../../../assets/svg/frei-colour.png" alt="frei" />
+
+    <div class="meme">
+      <img src="assets/svg/frei-colour.png" alt="Fry holding money" />
     </div>
   }
 </div>

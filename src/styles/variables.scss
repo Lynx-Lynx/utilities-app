@@ -1,3 +1,36 @@
-$graphite: #59585a;
+// Palette
 $black: #000000;
 $white: #ffffff;
+$graphite: #59585a;
+
+$bg: $black;
+$surface: #0e0e10;
+$surface-raised: #17171a;
+$surface-hover: #1c1c20;
+$border: #2a2a2e;
+$border-strong: $graphite;
+$text: #f4f4f5;
+$text-muted: #9d9da3;
+$text-subtle: #66666c;
+
+// Metallic gradients — the app's signature look
+$metal: linear-gradient(117deg, #131313 0%, #595959 74%);
+$metal-soft: linear-gradient(135deg, #141416 0%, #2c2c30 100%);
+$metal-line: linear-gradient(90deg, #8a8a8f 0%, #ffffff 50%, #8a8a8f 100%);
+
+// Typography
+$font-display: 'Unica One', sans-serif;
+$font-body: 'Crimson Text', serif;
+
+// Shape & motion
+$radius-sm: 0.5rem;
+$radius-md: 0.75rem;
+$radius-lg: 1rem;
+$ease: cubic-bezier(0.2, 0, 0, 1);
+
+// Layout
+$header-height: 4.5rem;
+$header-height-mobile: 3.75rem;
+$page-gutter: 2rem;
+$page-gutter-mobile: 1rem;
+$bp-mobile: 640px;

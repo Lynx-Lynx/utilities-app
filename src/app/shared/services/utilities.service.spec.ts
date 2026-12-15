@@ -80,6 +80,49 @@ describe('UtilitiesService', () => {
     req.flush({});
   });
 
+  it('getRecord() GETs /api/utilities/:id', () => {
+    const record = makeRecord({ _id: 'abc' });
+    let result: HistoryRecord | undefined;
+    service.getRecord('abc').subscribe((r) => (result = r));
+    const req = httpController.expectOne(`${BASE}/api/utilities/abc`);
+    expect(req.request.method).toBe('GET');
+    req.flush(record);
+    expect(result).toEqual(record);
+  });
+
+  it('updateRecord() PUTs the update to /api/utilities/:id', () => {
+    const update = {
+      water: 12,
+      electricity: 210,
+      heating: 100,
+      tariffs: { water: 5, electricity: 0.4, security: 30, service: 20 },
+    };
+    service.updateRecord('abc', update).subscribe();
+    const req = httpController.expectOne(`${BASE}/api/utilities/abc`);
+    expect(req.request.method).toBe('PUT');
+    expect(req.request.body).toEqual(update);
+    req.flush(makeRecord({ _id: 'abc' }));
+  });
+
+  it('getHistory() fetches fresh data after an update instead of replaying the old list', () => {
+    service.getHistory().subscribe();
+    httpController.expectOne(`${BASE}/api/utilities`).flush([makeRecord()]);
+
+    // Cached: a second subscriber gets the stored list without a request.
+    service.getHistory().subscribe();
+    httpController.expectNone(`${BASE}/api/utilities`);
+
+    const update = { water: 1, electricity: 1, heating: 0, tariffs: makeRecord().tariffs };
+    service.updateRecord('abc', update).subscribe();
+    httpController.expectOne(`${BASE}/api/utilities/abc`).flush(makeRecord());
+
+    let result: HistoryRecord[] | undefined;
+    service.getHistory().subscribe((r) => (result = r));
+    const updated = [makeRecord({ totalPaid: 999 })];
+    httpController.expectOne(`${BASE}/api/utilities`).flush(updated);
+    expect(result).toEqual(updated);
+  });
+
   it('setTariffs() POSTs to /api/utilities/tariffs with the given body', () => {
     const tariffs: TariffSettings = { water: 5, electricity: 0.4, security: 30, service: 20 };
     service.setTariffs(tariffs).subscribe();

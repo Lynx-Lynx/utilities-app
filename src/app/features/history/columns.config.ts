@@ -25,7 +25,7 @@ export const columns: Column[] = [
   },
   {
     format: 'currency',
-    header: 'Heat. (₴)',
+    header: 'Heating (₴)',
     prop: 'heating',
   },
   {
@@ -42,5 +42,10 @@ export const columns: Column[] = [
     format: 'currency',
     header: 'Total (₴)',
     prop: 'total',
+  },
+  {
+    format: 'action',
+    header: '',
+    prop: 'id',
   },
 ];

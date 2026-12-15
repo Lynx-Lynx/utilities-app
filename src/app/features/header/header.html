@@ -3,9 +3,10 @@
 <nav class="header">
   <div class="header__tabs">
     @for (tab of tabs(); track $index) {
-      <button 
-        class="header__tab" 
-        [class.tab--selected]="currentTab() === tab" 
+      <button
+        class="header__tab"
+        [class.tab--selected]="currentTab() === tab"
+        [attr.aria-current]="currentTab() === tab ? 'page' : null"
         (click)="switchTab(tab)"
       >
         {{ tab | titlecase }}
@@ -13,8 +14,13 @@
     }
   </div>
   <div class="header__user">
-    <img class="header__logo" [src]="user?.picture" [alt]="user?.name">
-    <button class="header__logout" [tooltip]="'Sign Out'" (click)="logOut()">
+    <img
+      class="header__logo"
+      [src]="user?.picture"
+      [alt]="user?.name"
+      referrerpolicy="no-referrer"
+    />
+    <button class="header__logout" [tooltip]="'Sign Out'" aria-label="Sign out" (click)="logOut()">
       <span class="material-symbols-outlined">logout</span>
     </button>
   </div>
